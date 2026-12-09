@@ -2,10 +2,8 @@
 <html lang="ko">
 <head>
 <!--
-  ▼▼▼ 메모장에서 [편집 → 바꾸기(Ctrl+H)]로 아래 두 가지를 바꿔 주세요 ▼▼▼
-    GITHUB-ID   →  https://아이디.github.io/kids/
-    WEBAPP-URL  →  https://script.google.com/macros/s/AKfycbzAHMvAnP9NkPf1h5PUsyhvtRh2zfxWODqeWKhnFfj2CJEpMGAChtmC-Vdc-lCYR3qscQ/exec  (https://script.google.com/macros/s/……/exec)
-  ▲▲▲ 바꾼 뒤 저장해서 GitHub에 올리면 돼요. ▲▲▲
+  하늘영광교회 유치부 입구 페이지 (주소: https://scp1357.github.io/kids/)
+  웹앱 주소가 바뀌면 아래 iframe의 src와 a의 href 두 곳을 새 주소로 바꿔 주세요.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,12 +15,12 @@
 <meta property="og:site_name" content="하늘영광교회 유치부">
 <meta property="og:title" content="하늘영광교회 유치부">
 <meta property="og:description" content="유치부 안내 · 사역일정 · 설교요약 · 우리집 교리문답 · 궁금한 점은 질문하기로 편하게 물어보세요">
-<meta property="og:image" content="https://GITHUB-ID.github.io/kids/share.png">
+<meta property="og:image" content="https://scp1357.github.io/kids/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="하늘 아래 새싹 친구들과 교회 그림">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://GITHUB-ID.github.io/kids/share.png">
+<meta name="twitter:image" content="https://scp1357.github.io/kids/share.png">
 
 <!-- 브라우저 탭 · 휴대폰 홈 화면 아이콘 -->
 <link rel="icon" type="image/png" href="favicon.png">
@@ -53,9 +51,9 @@
   <img src="icon-192.png" alt="">
   <b>하늘영광교회 유치부</b>
   <small id="msg">불러오는 중이에요…</small>
-  <a id="direct" href="WEBAPP-URL" target="_top">화면이 안 나오면 여기를 눌러 주세요</a>
+  <a id="direct" href="https://script.google.com/macros/s/AKfycbyJOFnLL_ge4tb1G_14kVXb7QUEvkghNgH7ITVjNLTjD0tOUi5BO_CH2mj3imM3ZQ1U/exec" target="_top">화면이 안 나오면 여기를 눌러 주세요</a>
 </div>
-<iframe id="app" title="하늘영광교회 유치부" src="WEBAPP-URL" allow="clipboard-write; fullscreen"></iframe>
+<iframe id="app" title="하늘영광교회 유치부" src="https://script.google.com/macros/s/AKfycbyJOFnLL_ge4tb1G_14kVXb7QUEvkghNgH7ITVjNLTjD0tOUi5BO_CH2mj3imM3ZQ1U/exec" allow="clipboard-write; fullscreen"></iframe>
 <script>
   var app = document.getElementById('app'), splash = document.getElementById('splash');
   if (!/^https?:\/\//.test(app.getAttribute('src'))) { // 주소를 아직 안 바꿨으면

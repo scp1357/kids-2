@@ -3,7 +3,7 @@
 <head>
 <!--
   하늘영광교회 유치부 입구 페이지 (주소: https://scp1357.github.io/kids-2/)
-  웹앱 주소가 바뀌면 아래 iframe의 src와 a의 href 두 곳을 새 주소로 바꿔 주세요.
+  웹앱 주소가 바뀌면 아래 iframe의 data-src와 a의 href 두 곳을 새 주소로 바꿔 주세요.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -53,14 +53,23 @@
   <small id="msg">불러오는 중이에요…</small>
   <a id="direct" href="https://script.google.com/macros/s/AKfycbxFahRFI7LO50Sk97DZj7RUt_o5RtLOuF4VqyCUv7nLumz-Jj1PcbiRq5LhXTVc6jKA/exec" target="_top">화면이 안 나오면 여기를 눌러 주세요</a>
 </div>
-<iframe id="app" title="하늘영광교회 유치부" src="https://script.google.com/macros/s/AKfycbxFahRFI7LO50Sk97DZj7RUt_o5RtLOuF4VqyCUv7nLumz-Jj1PcbiRq5LhXTVc6jKA/exec" allow="clipboard-write; fullscreen"></iframe>
+<iframe id="app" title="하늘영광교회 유치부" data-src="https://script.google.com/macros/s/AKfycbxFahRFI7LO50Sk97DZj7RUt_o5RtLOuF4VqyCUv7nLumz-Jj1PcbiRq5LhXTVc6jKA/exec" allow="clipboard-write; fullscreen"></iframe>
 <script>
   var app = document.getElementById('app'), splash = document.getElementById('splash');
-  if (!/^https?:\/\//.test(app.getAttribute('src'))) { // 주소를 아직 안 바꿨으면
+  var src = app.getAttribute('data-src');
+  // ?page=교리문답 처럼 열면 그 화면만 담은 웹앱 주소로 열어요(유치부 안내·자녀양육 가이드·Q&A·교리문답).
+  var page = (location.search.match(/[?&]page=([\w%.\-]+)/) || [])[1];
+  if (!/^https?:\/\//.test(src)) { // 주소를 아직 안 바꿨으면
     document.getElementById('msg').textContent = '아직 웹앱 주소가 들어가지 않았어요. index.html 맨 위 안내대로 웹앱 주소를 넣어 주세요.';
-    app.removeAttribute('src');
   } else {
+    if (page) {
+      src += (src.indexOf('?') < 0 ? '?' : '&') + 'page=' + page;
+      var names = { '유치부소개': '유치부 안내', '신앙양육가이드': '자녀양육 가이드', '자녀양육QA': '자녀양육 Q&A', '교리문답': '우리집 교리문답' };
+      try { var nm = names[decodeURIComponent(page)]; if (nm) document.title = nm + ' · 하늘영광교회 유치부'; } catch (e) {}
+    }
+    document.getElementById('direct').setAttribute('href', src);
     app.addEventListener('load', function () { splash.classList.add('hide'); });
+    app.setAttribute('src', src);
     setTimeout(function () { splash.classList.add('slow'); }, 9000);
   }
 </script>
